@@ -388,7 +388,7 @@
         setTimeout(() => toast.classList.remove('show'), 1500);
       }
       submitBtn.addEventListener('click', () => {
-        showToast('提交成功!');
+        location.href = 'index.html#' + encodeURIComponent('结算页');
       });
 
       // ---------- 颜色选择 ----------

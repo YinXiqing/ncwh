@@ -95,5 +95,10 @@ const screens = {
     hotspots: [
       { x: 82.5, y: 92.8, w: 15.5, h: 4, target: "绘画.html" }
     ]
+  },
+  结算页: {
+    image: "儿童你画我猜/你画我猜板块/结算页.jpg",
+    scrollable: true,
+    hotspots: []
   }
 };
