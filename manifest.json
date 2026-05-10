@@ -1,7 +1,8 @@
 {
   "name": "儿童你画我猜",
   "short_name": "你画我猜",
-  "start_url": "/",
+  "start_url": "/ncwh/",
+  "scope": "/ncwh/",
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#ffffff",
