@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PWA测试">
+  <meta name="theme-color" content="#4A90D9">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%234A90D9' width='100' height='100' rx='20'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='50'>✓</text></svg>">
+  <title>PWA 验证测试</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #fff;
+    }
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+    }
+    .card h1 { font-size: 28px; margin-bottom: 8px; }
+    .card .emoji { font-size: 60px; margin-bottom: 16px; }
+    .card p { font-size: 16px; opacity: 0.9; margin-bottom: 6px; line-height: 1.6; }
+    .status { margin-top: 20px; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; }
+    .status.ok { background: rgba(76,175,80,0.4); }
+    .status.warn { background: rgba(255,152,0,0.4); }
+    .info { margin-top: 24px; font-size: 13px; opacity: 0.7; line-height: 1.8; }
+    .info code { background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">📱</div>
+    <h1>PWA 测试成功!</h1>
+    <p>如果你在 iPhone 上看到这个页面，<br>说明方案可行。</p>
+    <div id="status-pwa" class="status warn">检查独立模式...</div>
+    <div id="status-sw" class="status warn">检查离线缓存...</div>
+    <div class="info">
+      <p>📌 <b>添加到主屏幕：</b></p>
+      <p>Safari → 底部 <code>分享</code> → <code>添加到主屏幕</code></p>
+    </div>
+  </div>
+  <script>
+    // 检测是否独立模式 (已添加到主屏幕)
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+      document.getElementById('status-pwa').textContent = '✅ 已添加到主屏幕（独立模式）';
+      document.getElementById('status-pwa').className = 'status ok';
+    } else {
+      document.getElementById('status-pwa').textContent = '⚠ 浏览器模式（可添加到主屏幕）';
+    }
+    // 注册 Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => {
+          document.getElementById('status-sw').textContent = '✅ Service Worker 已注册（支持离线）';
+          document.getElementById('status-sw').className = 'status ok';
+        })
+        .catch(() => {
+          document.getElementById('status-sw').textContent = '⚠ Service Worker 注册失败';
+        });
+    } else {
+      document.getElementById('status-sw').textContent = '⚠ 浏览器不支持 Service Worker';
+    }
+  </script>
+</body>
+</html>
