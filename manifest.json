@@ -1,0 +1,10 @@
+{
+  "name": "儿童你画我猜",
+  "short_name": "你画我猜",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "icons": []
+}
